@@ -1,0 +1,71 @@
+const data = {
+  cta: "Enroll Now",
+  ctaNote: "Secure payment · Instant access after payment",
+  brand: { name: "Two Fit to Quit", instagram: "https://instagram.com/twofit.to.quit", youtube: "#", whatsapp: "https://wa.me/91XXXXXXXXXX", email: "hello@twofit.in" },
+  nav: {
+    links: [{ label: "About", href: "#about" }, { label: "Course", href: "#course" }, { label: "Pricing", href: "#pricing" }, { label: "FAQ", href: "#faq" }],
+    cta: "Enroll Now",
+  },
+  hero: {
+    eyebrow: "Featured in Economic Times & India Today",
+    line1: "It's Never",
+    line2: "Too Late.",
+    sub: "We started running at 50. We've run marathons, trekked mountains, and inspired thousands. Now we'll teach you.",
+    cta: "Enroll Now",
+    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    stats: [
+      { value: "277K+", label: "Community", lucide: "users" },
+      { value: "50+", label: "Age we started", lucide: "cake" },
+      { value: "40km", label: "Longest run", lucide: "mountain" },
+    ],
+  },
+  about: {
+    eyebrow: "Their Story",
+    headline: "From constant fatigue\nto marathon finishers.",
+    body: "Tara & Sushila Thapa from Dehradun spent years dealing with tiredness, body aches, and a leg fracture. In their 50s, they made a decision that changed everything — they started running.\n\nToday they've completed multiple marathons, led a women's fitness movement, been recognised as Fit India Champions by the Government of India, and been covered by Economic Times and India Today.",
+    pullquote: "Age is just a number — and we're living proof.",
+    images: ["/Image-9538.webp", "/Image-19739.webp"],
+  },
+  achievements: {
+    eyebrow: "Recognition",
+    headline: "A journey recognised\nacross India.",
+    press: [
+      { outlet: "Economic Times", quote: "A Dehradun couple in their 50s who defied age by embracing fitness — they now run marathons and trek mountains.", url: "#" },
+      { outlet: "India Today", quote: "A 59-year-old ran 59km on his birthday from Dehradun to Mussoorie — proving age is no barrier to staying active.", url: "#" },
+    ],
+    badges: ["Fit India Champion — SAI & Ministry of Sports", "Sarmang Full Marathon", "Adi Kailash Parikrama Run", "Dehradun Marathon", "59km Birthday Run — Viral", "Pink Marathon Dehradun", "Sundays on Cycle — SAI Recognition", "Women's Fitness Group Founder"],
+    images: ["/Image-53354.webp", "/Image-70025.webp"],
+  },
+  course: {
+    eyebrow: "The Course",
+    headline: "From zero to running —\nno experience needed.",
+    sub: "Six focused lessons. A day-by-day plan. Everything a first-time runner needs, taught by people who started exactly where you are.",
+    modules: [
+      { title: "Running Basics", desc: "Posture, breathing, foot strike — everything before your first step." },
+      { title: "Your First Week", desc: "A gentle day-by-day plan from walking to running without injury." },
+      { title: "Nutrition & Fuel", desc: "What to eat, when to eat, and how to stay energised." },
+      { title: "Injury Prevention", desc: "Common mistakes, warm-up routines, and how to recover well." },
+      { title: "Building the Habit", desc: "How to make running stick even with a full, busy life." },
+      { title: "Your First 5K", desc: "A structured plan to cross your first finish line with confidence." },
+    ],
+    images: ["/Image-86215.webp", "/Image-92467.webp"],
+  },
+  pricing: {
+    eyebrow: "Enroll Today",
+    headline: "One decision.\nA new chapter.",
+    price: "₹2,999",
+    original: "₹5,999",
+    features: ["6 in-depth video modules", "Day-by-day beginner plan", "Nutrition & recovery guide", "Injury prevention lessons", "Lifetime access", "Certificate of completion", "WhatsApp support group access"],
+    cta: "Enroll Now",
+    note: "Secure payment via Razorpay",
+  },
+  faq: [
+    { q: "I've never run in my life. Is this for me?", a: "Yes — this course is built specifically for complete beginners. No prior fitness experience required." },
+    { q: "Is there an age limit?", a: "None. Tara & Sushila started in their 50s. Students range from 30 to 65+" },
+    { q: "How long does the course take?", a: "It's designed as a 6-week journey, and you can learn at your own pace during your access period." },
+    { q: "What equipment do I need?", a: "Just a comfortable pair of running shoes. Nothing else." },
+    { q: "Is there support if I get stuck?", a: "Yes — a WhatsApp group where Tara & Sushila answer questions personally." },
+    { q: "What if I have a health condition?", a: "Please consult your doctor first. The course includes low-impact alternatives for most exercises." },
+  ],
+}
+export default data

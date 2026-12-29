@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #FAF7F2;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-sidebar: #FFFFFF;
+  --sidebar-width: 260px;
+  --text-primary: #1a1a1a;
+  --text-secondary: #555555;
+  --text-muted: #999999;
+  --accent: #DC6428;
+  --accent-light: #F2A96E;
+  --accent-dim: rgba(220,100,40,0.1);
+  --accent-glow: rgba(220,100,40,0.2);
+  --accent-red: #E24B4A;
+  --accent-red-dim: rgba(226,75,74,0.1);
+  --danger: #E24B4A;
+  --danger-dim: rgba(226,75,74,0.1);
+  --success: #2D7A4F;
+  --success-dim: rgba(45,122,79,0.1);
+  --border: #EDE8E0;
+  --border-hover: #D4C9BB;
+  --shadow: 0 2px 16px rgba(0,0,0,0.05);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.08);
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'Inter', sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --transition: 0.2s ease;
+}
+
+[data-theme='dark'] {
+  --bg-primary: #0F0D0A;
+  --bg-secondary: #1A1714;
+  --bg-card: #1E1B17;
+  --bg-sidebar: #161310;
+  --text-primary: #F5F0E8;
+  --text-secondary: #A09080;
+  --text-muted: #6B5F50;
+  --border: #2A2420;
+  --border-hover: #3D3228;
+  --shadow: 0 2px 16px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+* { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; outline: none; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+button { cursor: pointer; font-family: var(--font-body); }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+input, textarea { font-family: var(--font-body); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+img, video, iframe { max-width: 100%; }
+input, select, textarea { font-size: 16px; }
+@media (min-width: 769px) { input, select, textarea { font-size: inherit; } }
