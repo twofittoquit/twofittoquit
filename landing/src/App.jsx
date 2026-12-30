@@ -46,15 +46,13 @@ function LandingPage() {
     },
   })
   useEffect(() => {
-    if (window.lucide) window.lucide.createIcons()
     const obs = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target) }
       })
     }, { threshold: 0.1 })
     document.querySelectorAll(".reveal,.reveal-l,.reveal-r").forEach(el => obs.observe(el))
-    const t = setTimeout(() => { if (window.lucide) window.lucide.createIcons() }, 500)
-    return () => { obs.disconnect(); clearTimeout(t) }
+    return () => { obs.disconnect() }
   }, [])
 
   return (

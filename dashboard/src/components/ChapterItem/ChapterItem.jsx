@@ -1,5 +1,6 @@
 import { Play, FileText, CheckCircle2, Circle, Lock } from 'lucide-react'
 import styles from './ChapterItem.module.css'
+import GlassIcon from '../GlassIcon/GlassIcon.jsx'
 
 export default function ChapterItem({
   lesson,
@@ -43,7 +44,7 @@ export default function ChapterItem({
         </button>
 
         <div className={styles.iconWrap}>
-          {isLocked ? <Lock size={14} className={styles.lockIcon} /> : <Icon size={14} className={styles.typeIcon} />}
+          <GlassIcon icon={isLocked ? Lock : Icon} size={30} iconSize={14} variant={isActive && !isLocked ? 'solid' : undefined} />
         </div>
 
         <div className={styles.textWrap}>

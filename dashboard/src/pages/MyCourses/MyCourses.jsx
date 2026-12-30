@@ -4,6 +4,7 @@ import { getAuth } from 'firebase/auth'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { BookOpen, ChevronRight } from 'lucide-react'
 import styles from './MyCourses.module.css'
+import GlassIcon from '../../components/GlassIcon/GlassIcon.jsx'
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
 const LANDING_URL = import.meta.env.VITE_LANDING_URL || '/'
@@ -94,7 +95,7 @@ export default function MyCourses() {
                   loading="lazy"
                 />
               ) : (
-                <BookOpen size={32} className={styles.thumbnailIcon} />
+                <GlassIcon icon={BookOpen} size={64} className={styles.thumbnailIcon} />
               )}
             </div>
             <div className={styles.cardContent}>
@@ -141,7 +142,7 @@ export default function MyCourses() {
         </div>
       ) : (
         <div className={styles.empty}>
-          <BookOpen size={48} className={styles.emptyIcon} />
+          <GlassIcon icon={BookOpen} size={84} round />
           <h3>No Courses Yet</h3>
           <p>Complete your enrollment to access your course content.</p>
         </div>

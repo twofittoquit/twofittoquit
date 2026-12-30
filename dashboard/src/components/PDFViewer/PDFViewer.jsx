@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { FileText, Download, ExternalLink, RefreshCw } from 'lucide-react'
 import styles from './PDFViewer.module.css'
+import GlassIcon from '../GlassIcon/GlassIcon.jsx'
 
 export default function PDFViewer({ url, title }) {
   const [isLoading, setIsLoading] = useState(true)
@@ -10,7 +11,7 @@ export default function PDFViewer({ url, title }) {
       {/* Header bar with controls */}
       <div className={styles.header}>
         <div className={styles.left}>
-          <FileText size={18} className={styles.pdfIcon} />
+          <GlassIcon icon={FileText} size={34} />
           <span className={styles.title}>{title || 'Document Resource'}</span>
         </div>
         <div className={styles.right}>

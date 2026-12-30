@@ -3,6 +3,7 @@ import { useAuth } from '../../context/AuthContext.jsx'
 import { BookOpen, CheckCircle, Clock, TrendingUp } from 'lucide-react'
 import { homeData } from '../../data/data.js'
 import styles from './Home.module.css'
+import GlassIcon from '../../components/GlassIcon/GlassIcon.jsx'
 
 const iconMap = { BookOpen, CheckCircle, Clock, TrendingUp }
 
@@ -41,9 +42,7 @@ export default function Home() {
           const Icon = iconMap[stat.icon]
           return (
             <div key={i} className={styles.statCard}>
-              <div className={styles.statIcon}>
-                {Icon && <Icon size={20} />}
-              </div>
+              {Icon && <GlassIcon icon={Icon} size={48} />}
               <div className={styles.statInfo}>
                 <span className={styles.statValue}>{stat.value}</span>
                 <span className={styles.statLabel}>{stat.label}</span>
@@ -80,7 +79,7 @@ export default function Home() {
           </div>
         ) : (
           <div className={styles.emptyState}>
-            <BookOpen size={40} className={styles.emptyIcon} />
+            <GlassIcon icon={BookOpen} size={80} round />
             <p>No courses enrolled yet.</p>
             <p className={styles.emptySubtext}>
               Complete your enrollment to access your course.

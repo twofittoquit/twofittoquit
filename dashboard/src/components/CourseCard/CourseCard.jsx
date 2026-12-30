@@ -1,12 +1,13 @@
 import { BookOpen, ChevronRight } from 'lucide-react'
 import ProgressBar from '../ProgressBar/ProgressBar.jsx'
 import styles from './CourseCard.module.css'
+import GlassIcon from '../GlassIcon/GlassIcon.jsx'
 
 export default function CourseCard({ course, onClick }) {
   return (
     <div className={styles.card} onClick={onClick}>
       <div className={styles.thumbnail}>
-        <BookOpen size={36} className={styles.thumbnailIcon} />
+        <GlassIcon icon={BookOpen} size={72} className={styles.thumbnailIcon} />
         {course.tag && <span className={styles.tag}>{course.tag}</span>}
       </div>
       <div className={styles.content}>

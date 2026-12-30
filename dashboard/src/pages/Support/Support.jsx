@@ -3,6 +3,7 @@ import { MessageCircle, Mail, Phone, ChevronDown } from 'lucide-react'
 import useSettings, { whatsappLink } from '../../hooks/useSettings.js'
 import { supportData } from '../../data/data.js'
 import styles from './Support.module.css'
+import GlassIcon from '../../components/GlassIcon/GlassIcon.jsx'
 
 const iconMap = { MessageCircle, Mail, Phone }
 
@@ -46,9 +47,7 @@ export default function Support() {
           const Icon = iconMap[opt.icon]
           return (
             <div key={i} className={styles.optionCard}>
-              <div className={styles.optionIcon}>
-                {Icon && <Icon size={22} />}
-              </div>
+              {Icon && <GlassIcon icon={Icon} size={54} />}
               <h3 className={styles.optionTitle}>{opt.title}</h3>
               <p className={styles.optionDesc}>{opt.desc}</p>
               

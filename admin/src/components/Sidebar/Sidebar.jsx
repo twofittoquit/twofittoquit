@@ -7,6 +7,7 @@ import { useAuth } from '../../context/AuthContext.jsx'
 import { useTheme } from '../../context/ThemeContext.jsx'
 import { sidebarData } from '../../data/data.js'
 import styles from './Sidebar.module.css'
+import GlassIcon from '../GlassIcon/GlassIcon.jsx'
 
 const iconMap = { LayoutDashboard, BookOpen, Users, BarChart2, Settings, ClipboardList }
 
@@ -68,8 +69,12 @@ export default function Sidebar({ mobileOpen, onClose }) {
                 }
                 onClick={onClose}
               >
-                {Icon && <Icon size={18} />}
-                <span>{link.label}</span>
+                {({ isActive }) => (
+                  <>
+                    {Icon && <GlassIcon icon={Icon} size={32} variant={isActive ? 'solid' : undefined} />}
+                    <span>{link.label}</span>
+                  </>
+                )}
               </NavLink>
             )
           })}
@@ -78,11 +83,11 @@ export default function Sidebar({ mobileOpen, onClose }) {
         {/* Bottom */}
         <div className={styles.bottomActions}>
           <button className={styles.themeBtn} onClick={toggleTheme}>
-            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            <GlassIcon icon={theme === 'light' ? Moon : Sun} size={28} />
             <span>{theme === 'light' ? 'Dark Mode' : 'Light Mode'}</span>
           </button>
           <button className={styles.logoutBtn} onClick={handleLogout}>
-            <LogOut size={16} />
+            <GlassIcon icon={LogOut} size={28} />
             <span>{sidebarData.logout}</span>
           </button>
         </div>

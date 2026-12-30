@@ -1,6 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom"
 import { useEffect } from "react"
 import useSeo from "../hooks/useSeo"
+import GlassIcon from "../components/GlassIcon"
 
 export default function Success() {
   const location = useLocation()
@@ -15,7 +16,7 @@ export default function Success() {
   return (
     <main style={{ minHeight:"100vh", background:"linear-gradient(145deg,#FAF7F2,#F5EDE0,#EDE8F5)", display:"flex", alignItems:"center", justifyContent:"center", padding:24 }}>
       <div style={{ background:"#fff", borderRadius:28, padding:"56px 48px", maxWidth:520, width:"100%", textAlign:"center", boxShadow:"0 32px 80px rgba(0,0,0,0.1)" }}>
-        <div style={{ width:80, height:80, borderRadius:"50%", background:"rgba(220,100,40,0.12)", border:"2px solid rgba(220,100,40,0.3)", display:"flex", alignItems:"center", justifyContent:"center", margin:"0 auto 24px" }}><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#DC6428" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div style={{ display:"flex", justifyContent:"center", margin:"0 auto 24px" }}><GlassIcon name="check" size={88} round variant="solid" /></div>
 
         <h1 style={{ fontFamily:"Cormorant Garamond,serif", fontSize:"clamp(2rem,4vw,2.8rem)", fontWeight:700, color:"#1a1a1a", marginBottom:12 }}>
           Welcome, {name || "Runner"}!

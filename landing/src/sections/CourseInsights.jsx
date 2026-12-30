@@ -1,4 +1,5 @@
 import data from "../data/data"
+import GlassIcon from "../components/GlassIcon"
 
 export default function CourseInsights() {
   const c = data.course
@@ -17,11 +18,9 @@ export default function CourseInsights() {
         <div className="reveal mods" style={{ display:"grid",gridTemplateColumns:"1fr 1fr",gap:0,marginBottom:56 }}>
           {c.modules.map((mod,i) => (
             <div key={i} style={{ display:"flex",gap:18,padding:"26px 16px",borderBottom:"1px solid rgba(26,26,26,0.08)",transition:"all 0.25s",borderRadius:8,cursor:"default" }}
-              onMouseEnter={e=>{ e.currentTarget.style.background="rgba(220,100,40,0.04)"; e.currentTarget.querySelector(".mod-icon-box").style.background="rgba(220,100,40,0.15)"; e.currentTarget.querySelector(".mod-icon-box").style.borderColor="rgba(220,100,40,0.3)" }}
-              onMouseLeave={e=>{ e.currentTarget.style.background="transparent"; e.currentTarget.querySelector(".mod-icon-box").style.background="rgba(26,26,26,0.05)"; e.currentTarget.querySelector(".mod-icon-box").style.borderColor="rgba(26,26,26,0.1)" }}>
-              <div className="mod-icon-box" style={{ width:40,height:40,borderRadius:10,background:"rgba(26,26,26,0.05)",border:"1px solid rgba(26,26,26,0.1)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,transition:"all 0.25s" }}>
-                <i data-lucide={moduleIcons[i]||"circle"} style={{ width:17,height:17,stroke:"#DC6428" }}></i>
-              </div>
+              onMouseEnter={e=>{ e.currentTarget.style.background="rgba(220,100,40,0.04)" }}
+              onMouseLeave={e=>{ e.currentTarget.style.background="transparent" }}>
+              <GlassIcon name={moduleIcons[i]||"flag"} size={46} />
               <div>
                 <h3 style={{ fontSize:15,fontWeight:600,color:"#1a1a1a",marginBottom:5 }}>{mod.title}</h3>
                 <p style={{ fontSize:14,color:"rgba(26,26,26,0.55)",lineHeight:1.7 }}>{mod.desc}</p>

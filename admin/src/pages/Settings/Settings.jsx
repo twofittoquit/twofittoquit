@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { adminFetch } from '../../utils/adminFetch.js'
 import styles from './Settings.module.css'
+import ServiceStatus from './ServiceStatus.jsx'
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL
 
@@ -87,6 +88,8 @@ export default function Settings() {
       </div>
 
       <div className={styles.sections}>
+        <ServiceStatus />
+
         <div className={styles.card}>
           <h3 className={styles.cardTitle}>Course Pricing</h3>
           <div className={styles.grid2}>

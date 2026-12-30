@@ -7,6 +7,7 @@ import {
   CheckCircle, ArrowLeft, X
 } from 'lucide-react'
 import styles from './CoursePlayer.module.css'
+import GlassIcon from '../../components/GlassIcon/GlassIcon.jsx'
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
 
@@ -248,7 +249,7 @@ export default function CoursePlayer() {
                 />
               ) : (
                 <div className={styles.pdfOnlyLesson}>
-                  <FileText size={48} className={styles.pdfBigIcon} />
+                  <GlassIcon icon={FileText} size={84} round />
                   <p>This lesson contains study material only</p>
                   <button
                     className={styles.pdfBtn}
@@ -299,7 +300,7 @@ export default function CoursePlayer() {
             </>
           ) : (
             <div className={styles.selectPrompt}>
-              <Play size={40} className={styles.promptIcon} />
+              <GlassIcon icon={Play} size={80} round variant="solid" />
               <p>Select a lesson to start watching</p>
             </div>
           )}

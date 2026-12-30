@@ -3,6 +3,7 @@ import data from "../data/data"
 import EnrollForm from "./EnrollForm"
 import CtaButton from "../components/CtaButton"
 import CountUp from "../components/CountUp"
+import GlassIcon from "../components/GlassIcon"
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000"
 
@@ -77,14 +78,14 @@ export default function Pricing() {
                 const label = /lifetime/i.test(f) ? `${settings.accessDays || 30} days course access` : f
                 return (
                 <li key={i} style={{ display:"flex", alignItems:"center", gap:12, padding:"10px 0", borderBottom:"1px solid rgba(26,26,26,0.06)", fontSize:14, color:"rgba(26,26,26,0.75)" }}>
-                  <div style={{ width:22, height:22, borderRadius:"50%", background:"rgba(220,100,40,0.1)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, fontSize:10, color:"#DC6428" }}>✓</div>
+                  <GlassIcon name="check" size={24} iconSize={12} round />
                   {label}
                 </li>
               )})}
             </ul>
             <CtaButton block />
             <p className="cta-note" style={{ marginTop:14 }}>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight:6, verticalAlign:"-2px" }}><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>{p.note}
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display:"inline-block", marginRight:6, verticalAlign:"-2px" }}><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>{p.note}
             </p>
           </div>
         </div>

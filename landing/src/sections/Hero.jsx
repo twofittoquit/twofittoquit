@@ -2,6 +2,7 @@ import data from "../data/data"
 import CtaButton from "../components/CtaButton"
 import CountUp from "../components/CountUp"
 import useSettings from "../hooks/useSettings"
+import GlassIcon from "../components/GlassIcon"
 
 function parseVideo(url) {
   const u = (url || "").trim()
@@ -41,9 +42,7 @@ export default function Hero() {
             <div className="hero-stats" style={{ display:"flex", gap:36, borderTop:"1px solid rgba(26,26,26,0.08)", paddingTop:28 }}>
               {h.stats.map((s,i) => (
                 <div key={i} style={{ display:"flex", alignItems:"center", gap:10 }}>
-                  <div style={{ width:36,height:36,borderRadius:10,background:"rgba(220,100,40,0.1)",display:"flex",alignItems:"center",justifyContent:"center" }}>
-                    <i data-lucide={s.lucide} style={{ width:16,height:16,color:"#DC6428",stroke:"#DC6428" }}></i>
-                  </div>
+                  <GlassIcon name={s.lucide} size={42} />
                   <div>
                     <p style={{ fontFamily:"Cormorant Garamond,serif",fontSize:24,fontWeight:700,color:"#1a1a1a",lineHeight:1 }}><CountUp value={s.value} /></p>
                     <p style={{ fontSize:11,color:"rgba(26,26,26,0.45)",marginTop:2 }}>{s.label}</p>
@@ -61,10 +60,10 @@ export default function Hero() {
                   : <video src={video.src} controls playsInline preload="metadata" style={{ position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover", background:"#000" }} />
               ) : (
                 <div style={{ position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16 }}>
-                  <div style={{ width:72,height:72,borderRadius:"50%",background:"rgba(220,100,40,0.12)",border:"2px solid rgba(220,100,40,0.3)",display:"flex",alignItems:"center",justifyContent:"center",backdropFilter:"blur(8px)",cursor:"pointer",transition:"all 0.3s" }}
-                    onMouseEnter={e=>{ e.currentTarget.style.background="rgba(220,100,40,0.22)"; e.currentTarget.style.transform="scale(1.1)" }}
-                    onMouseLeave={e=>{ e.currentTarget.style.background="rgba(220,100,40,0.12)"; e.currentTarget.style.transform="scale(1)" }}>
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="#DC6428" style={{ marginLeft:4 }} aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  <div style={{ cursor:"pointer", transition:"transform 0.3s" }}
+                    onMouseEnter={e=>{ e.currentTarget.style.transform="scale(1.1)" }}
+                    onMouseLeave={e=>{ e.currentTarget.style.transform="scale(1)" }}>
+                    <GlassIcon name="play" size={84} iconSize={32} round variant="solid" />
                   </div>
                 </div>
               )}
@@ -76,31 +75,31 @@ export default function Hero() {
       <div style={{ overflow:"hidden", background:"rgba(220,100,40,0.08)", borderTop:"1px solid rgba(220,100,40,0.12)", borderBottom:"1px solid rgba(220,100,40,0.12)", padding:"14px 0" }}>
         <div className="marquee-track">
           {[
-            { icon:"★", text:"Fit India Champion" },
-            { icon:"◉", text:"Dehradun Marathon" },
-            { icon:"▲", text:"59km Birthday Run" },
-            { icon:"♡", text:"Pink Marathon Dehradun" },
-            { icon:"◈", text:"Adi Kailash Parikrama" },
-            { icon:"◎", text:"Sarmang Full Marathon" },
-            { icon:"⊕", text:"Women's Fitness Group" },
-            { icon:"◐", text:"Sundays on Cycle — SAI" },
-            { icon:"▣", text:"Economic Times Featured" },
-            { icon:"◆", text:"India Today Featured" },
-            { icon:"★", text:"Fit India Champion" },
-            { icon:"◉", text:"Dehradun Marathon" },
-            { icon:"▲", text:"59km Birthday Run" },
-            { icon:"♡", text:"Pink Marathon Dehradun" },
-            { icon:"◈", text:"Adi Kailash Parikrama" },
-            { icon:"◎", text:"Sarmang Full Marathon" },
-            { icon:"⊕", text:"Women's Fitness Group" },
-            { icon:"◐", text:"Sundays on Cycle — SAI" },
-            { icon:"▣", text:"Economic Times Featured" },
-            { icon:"◆", text:"India Today Featured" },
+            { icon:"medal", text:"Fit India Champion" },
+            { icon:"footprints", text:"Dehradun Marathon" },
+            { icon:"cake", text:"59km Birthday Run" },
+            { icon:"heart", text:"Pink Marathon Dehradun" },
+            { icon:"mountain", text:"Adi Kailash Parikrama" },
+            { icon:"flag", text:"Sarmang Full Marathon" },
+            { icon:"users", text:"Women's Fitness Group" },
+            { icon:"bike", text:"Sundays on Cycle — SAI" },
+            { icon:"newspaper", text:"Economic Times Featured" },
+            { icon:"newspaper", text:"India Today Featured" },
+            { icon:"medal", text:"Fit India Champion" },
+            { icon:"footprints", text:"Dehradun Marathon" },
+            { icon:"cake", text:"59km Birthday Run" },
+            { icon:"heart", text:"Pink Marathon Dehradun" },
+            { icon:"mountain", text:"Adi Kailash Parikrama" },
+            { icon:"flag", text:"Sarmang Full Marathon" },
+            { icon:"users", text:"Women's Fitness Group" },
+            { icon:"bike", text:"Sundays on Cycle — SAI" },
+            { icon:"newspaper", text:"Economic Times Featured" },
+            { icon:"newspaper", text:"India Today Featured" },
           ].map((item, i) => (
             <span key={i} style={{ display:"inline-flex", alignItems:"center", whiteSpace:"nowrap", fontSize:13, fontWeight:500, color:"#DC6428", padding:"0 28px", gap:10 }}>
-              <span style={{ fontSize:11, opacity:0.6 }}>{item.icon}</span>
+              <GlassIcon name={item.icon} size={28} iconSize={13} />
               {item.text}
-              <span style={{ color:"rgba(220,100,40,0.25)", marginLeft:4 }}>✦</span>
+              <span style={{ width:5, height:5, borderRadius:"50%", background:"rgba(220,100,40,0.3)", marginLeft:4, display:"inline-block" }} />
             </span>
           ))}
         </div>

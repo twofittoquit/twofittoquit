@@ -1,5 +1,6 @@
 import { AlertTriangle } from 'lucide-react'
 import styles from './ConfirmDialog.module.css'
+import GlassIcon from '../GlassIcon/GlassIcon.jsx'
 
 export default function ConfirmDialog({ isOpen, onConfirm, onCancel, title, message }) {
   if (!isOpen) return null
@@ -7,9 +8,7 @@ export default function ConfirmDialog({ isOpen, onConfirm, onCancel, title, mess
   return (
     <div className={styles.overlay}>
       <div className={styles.dialog}>
-        <div className={styles.icon}>
-          <AlertTriangle size={28} />
-        </div>
+        <GlassIcon icon={AlertTriangle} size={68} round variant="danger" />
         <h3 className={styles.title}>{title}</h3>
         <p className={styles.message}>{message}</p>
         <div className={styles.actions}>

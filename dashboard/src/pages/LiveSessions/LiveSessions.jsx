@@ -1,6 +1,7 @@
 import { Video, Calendar } from 'lucide-react'
 import { liveSessionsData } from '../../data/data.js'
 import styles from './LiveSessions.module.css'
+import GlassIcon from '../../components/GlassIcon/GlassIcon.jsx'
 
 export default function LiveSessions() {
   return (
@@ -13,7 +14,7 @@ export default function LiveSessions() {
       {/* Upcoming */}
       <div className={styles.section}>
         <div className={styles.empty}>
-          <Calendar size={40} className={styles.emptyIcon} />
+          <GlassIcon icon={Calendar} size={80} round />
           <p>{liveSessionsData.empty}</p>
         </div>
       </div>
@@ -22,7 +23,7 @@ export default function LiveSessions() {
       <div className={styles.section}>
         <h3 className={styles.sectionTitle}>{liveSessionsData.pastHeading}</h3>
         <div className={styles.empty}>
-          <Video size={40} className={styles.emptyIcon} />
+          <GlassIcon icon={Video} size={80} round />
           <p>{liveSessionsData.pastEmpty}</p>
         </div>
       </div>

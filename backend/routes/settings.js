@@ -2,6 +2,7 @@ import express from 'express'
 import { db } from '../config/firebase.js'
 import { adminMiddleware } from '../middleware/adminMiddleware.js'
 import { getSettings, SETTINGS_DOC } from '../utils/settings.js'
+import { runServiceChecks } from '../utils/serviceStatus.js'
 
 const router = express.Router()
 
@@ -12,6 +13,16 @@ router.get('/', async (req, res) => {
   } catch (err) {
     console.error('Get settings error:', err)
     res.status(500).json({ error: 'Failed to load settings' })
+  }
+})
+
+router.get('/status', adminMiddleware, async (req, res) => {
+  try {
+    const result = await runServiceChecks()
+    res.json({ success: true, ...result })
+  } catch (err) {
+    console.error('Service status error:', err)
+    res.status(500).json({ error: 'Failed to check services' })
   }
 })
 

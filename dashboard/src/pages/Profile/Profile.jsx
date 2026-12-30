@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext.jsx'
 import { updatePassword } from 'firebase/auth'
 import { auth } from '../../config/firebase.js'
 import styles from './Profile.module.css'
+import GlassIcon from '../../components/GlassIcon/GlassIcon.jsx'
 
 export default function Profile() {
   const { user, userData } = useAuth()
@@ -72,14 +73,14 @@ export default function Profile() {
 
             <div className={styles.detailsList}>
               <div className={styles.detailItem}>
-                <Mail size={16} className={styles.detailIcon} />
+                <GlassIcon icon={Mail} size={36} />
                 <div className={styles.detailText}>
                   <span className={styles.label}>Email Address</span>
                   <span className={styles.value}>{userData?.email || user?.email || 'N/A'}</span>
                 </div>
               </div>
               <div className={styles.detailItem}>
-                <ShieldCheck size={16} className={styles.detailIcon} />
+                <GlassIcon icon={ShieldCheck} size={36} />
                 <div className={styles.detailText}>
                   <span className={styles.label}>Session Lock ID</span>
                   <span className={styles.valueMono}>
@@ -123,7 +124,7 @@ export default function Profile() {
         <div className={styles.securitySection}>
           <div className={styles.card}>
             <h3 className={styles.cardTitle}>
-              <Key size={18} className={styles.cardTitleIcon} />
+              <GlassIcon icon={Key} size={34} />
               <span>Change Password</span>
             </h3>
 

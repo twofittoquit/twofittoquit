@@ -8,6 +8,7 @@ import Modal from '../../components/Modal/Modal.jsx'
 import ConfirmDialog from '../../components/ConfirmDialog/ConfirmDialog.jsx'
 import { adminFetch } from '../../utils/adminFetch.js'
 import styles from './CourseDetail.module.css'
+import GlassIcon from '../../components/GlassIcon/GlassIcon.jsx'
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
 
@@ -294,7 +295,7 @@ export default function CourseDetail() {
   if (!course) {
     return (
       <div className={styles.error}>
-        <AlertCircle size={40} className={styles.errorIcon} />
+        <GlassIcon icon={AlertCircle} size={72} round variant="danger" />
         <h3>Course Not Found</h3>
         <p>We could not find this course in the database.</p>
         <Link to="/courses" className={styles.backBtn}>Back to Courses</Link>
@@ -395,9 +396,9 @@ export default function CourseDetail() {
                             <div key={video.id} className={styles.lessonItem}>
                               <div className={styles.lessonLeft}>
                                 {video.pdfUrl && !video.videoUrl ? (
-                                  <FileText size={16} className={styles.lessonIcon} />
+                                  <GlassIcon icon={FileText} size={32} iconSize={15} />
                                 ) : (
-                                  <Video size={16} className={styles.lessonIcon} />
+                                  <GlassIcon icon={Video} size={32} iconSize={15} />
                                 )}
                                 <span className={styles.lessonTitle}>{video.title}</span>
                                 {video.duration && (
@@ -450,7 +451,7 @@ export default function CourseDetail() {
           </div>
         ) : (
           <div className={styles.emptyChapters}>
-            <AlertCircle size={40} className={styles.emptyIcon} />
+            <GlassIcon icon={AlertCircle} size={72} round />
             <h4>No Syllabus Configured</h4>
             <p>Add your first chapter/module to begin building the curriculum.</p>
             <button className={styles.addBtn} onClick={() => setChapterModalOpen(true)}>

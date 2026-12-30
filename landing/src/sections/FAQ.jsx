@@ -1,12 +1,9 @@
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import data from "../data/data"
+import GlassIcon from "../components/GlassIcon"
 
 export default function FAQ() {
   const [open, setOpen] = useState(null)
-
-  useEffect(() => {
-    if (window.lucide) window.lucide.createIcons()
-  }, [open])
 
   return (
     <section id="faq" className="sec" style={{ background:"transparent", padding:"100px 0" }}>
@@ -17,9 +14,7 @@ export default function FAQ() {
             <div key={i} style={{ borderBottom:"1px solid rgba(26,26,26,0.08)" }}>
               <button onClick={()=>setOpen(open===i?null:i)} style={{ width:"100%",textAlign:"left",padding:"20px 0",minHeight:56,display:"flex",justifyContent:"space-between",alignItems:"center",background:"none",border:"none",cursor:"pointer",gap:20 }}>
                 <span style={{ fontSize:16,fontWeight:500,color:"#1a1a1a",lineHeight:1.4,textAlign:"left" }}>{item.q}</span>
-                <div style={{ width:28,height:28,borderRadius:"50%",background:open===i?"rgba(220,100,40,0.12)":"rgba(26,26,26,0.05)",border:`1px solid ${open===i?"rgba(220,100,40,0.3)":"rgba(26,26,26,0.1)"}`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,transition:"all 0.3s" }}>
-                  <i data-lucide={open===i?"minus":"plus"} style={{ width:14,height:14,stroke:open===i?"#DC6428":"rgba(26,26,26,0.5)" }}></i>
-                </div>
+                <GlassIcon name={open===i?"minus":"plus"} size={32} iconSize={15} round variant={open===i?"solid":undefined} />
               </button>
               {open===i && (
                 <div style={{ paddingBottom:22,fontSize:15,color:"rgba(26,26,26,0.55)",lineHeight:1.85 }}>{item.a}</div>

@@ -1,6 +1,7 @@
 import { getAttribution } from "../utils/tracking"
 import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
+import GlassIcon from "../components/GlassIcon"
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000"
 const RAZORPAY_KEY = import.meta.env.VITE_RAZORPAY_KEY_ID || ""
@@ -193,7 +194,7 @@ export default function EnrollForm({ onClose, settings, priceDisplay }) {
   if (step === "success") return (
     <div style={overlayStyle}>
       <div style={{ ...cardStyle, textAlign:"center", padding:"60px 36px" }}>
-        <div style={{ width:64, height:64, borderRadius:"50%", background:"rgba(220,100,40,0.12)", display:"flex", alignItems:"center", justifyContent:"center", margin:"0 auto 20px" }}><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#DC6428" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div style={{ display:"flex", justifyContent:"center", margin:"0 auto 20px" }}><GlassIcon name="check" size={72} round variant="solid" /></div>
         <p style={{ fontFamily:"Cormorant Garamond,serif", fontSize:26, fontWeight:700, color:"#1a1a1a", marginBottom:8 }}>Payment Successful!</p>
         <p style={{ fontSize:14, color:"rgba(26,26,26,0.5)" }}>Redirecting you...</p>
       </div>
@@ -203,7 +204,7 @@ export default function EnrollForm({ onClose, settings, priceDisplay }) {
   if (step === "failed") return (
     <div style={overlayStyle}>
       <div style={{ ...cardStyle, textAlign:"center", padding:"60px 36px" }}>
-        <div style={{ width:64, height:64, borderRadius:"50%", background:"rgba(226,75,74,0.1)", display:"flex", alignItems:"center", justifyContent:"center", margin:"0 auto 20px" }}><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E24B4A" strokeWidth="2.4" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+        <div style={{ display:"flex", justifyContent:"center", margin:"0 auto 20px" }}><GlassIcon name="x" size={72} round variant="danger" /></div>
         <p style={{ fontFamily:"Cormorant Garamond,serif", fontSize:26, fontWeight:700, color:"#1a1a1a", marginBottom:8 }}>Payment Failed</p>
         <p style={{ fontSize:14, color:"rgba(26,26,26,0.5)", marginBottom:24 }}>Something went wrong. Please try again.</p>
         <button onClick={() => setStep("form")} style={{ background:"#DC6428", color:"#fff", fontWeight:700, fontSize:14, padding:"12px 28px", borderRadius:999, border:"none", cursor:"pointer" }}>

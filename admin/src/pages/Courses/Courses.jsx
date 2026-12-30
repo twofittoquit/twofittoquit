@@ -5,6 +5,7 @@ import Modal from '../../components/Modal/Modal.jsx'
 import ConfirmDialog from '../../components/ConfirmDialog/ConfirmDialog.jsx'
 import { adminFetch } from '../../utils/adminFetch.js'
 import styles from './Courses.module.css'
+import GlassIcon from '../../components/GlassIcon/GlassIcon.jsx'
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
 
@@ -114,9 +115,7 @@ export default function Courses() {
           {courses.map(course => (
             <div key={course.id} className={styles.card}>
               <div className={styles.cardTop}>
-                <div className={styles.courseIcon}>
-                  <BookOpen size={24} />
-                </div>
+                <GlassIcon icon={BookOpen} size={48} />
                 <span className={`${styles.statusBadge} ${course.published ? styles.published : styles.draft}`}>
                   {course.published ? 'Published' : 'Draft'}
                 </span>
@@ -161,7 +160,7 @@ export default function Courses() {
         </div>
       ) : (
         <div className={styles.empty}>
-          <BookOpen size={48} className={styles.emptyIcon} />
+          <GlassIcon icon={BookOpen} size={84} round />
           <h3>No Courses Yet</h3>
           <p>Create your first course to get started.</p>
           <button className={styles.createBtn} onClick={openCreate}>

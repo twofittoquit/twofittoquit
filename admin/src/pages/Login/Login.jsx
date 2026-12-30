@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Mail, Lock, Eye, EyeOff, ShieldCheck } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext.jsx'
 import styles from './Login.module.css'
+import GlassIcon from '../../components/GlassIcon/GlassIcon.jsx'
 
 export default function Login() {
   const [form, setForm] = useState({ email: '', password: '' })
@@ -58,13 +59,7 @@ export default function Login() {
   return (
     <main className={styles.page}>
       <div className={styles.card}>
-        <div className={styles.iconWrap}>
-          <img
-            src="/logo.png"
-            alt="Two Fit to Quit"
-            style={{ height: '36px', width: 'auto', objectFit: 'contain' }}
-          />
-        </div>
+        <GlassIcon icon={ShieldCheck} size={72} round variant="solid" />
         <h1 className={styles.heading}>Admin Login</h1>
         <p className={styles.sub}>Two Fit to Quit — Admin Panel</p>
 

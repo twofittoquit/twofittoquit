@@ -23,8 +23,6 @@
   position: relative;
 }
 .thumbnailIcon {
-  color: var(--accent);
-  opacity: 0.8;
   transition: transform var(--transition);
 }
 .card:hover .thumbnailIcon {

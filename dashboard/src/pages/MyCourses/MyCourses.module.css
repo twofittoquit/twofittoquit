@@ -45,7 +45,7 @@
   justify-content: center;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
-.thumbnailIcon { color: var(--accent); opacity: 0.6; }
+.thumbnailIcon { transition: transform var(--transition); }
 .cardContent {
   padding: 16px 20px;
   display: flex;

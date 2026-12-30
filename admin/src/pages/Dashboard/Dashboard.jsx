@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { adminFetch } from '../../utils/adminFetch.js'
 import { Users, BookOpen, IndianRupee, TrendingUp } from 'lucide-react'
 import styles from './Dashboard.module.css'
+import GlassIcon from '../../components/GlassIcon/GlassIcon.jsx'
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
 
@@ -81,9 +82,7 @@ export default function Dashboard() {
           const Icon = iconMap[stat.icon]
           return (
             <div key={i} className={styles.statCard}>
-              <div className={styles.statIcon}>
-                {Icon && <Icon size={20} />}
-              </div>
+              {Icon && <GlassIcon icon={Icon} size={48} />}
               <div>
                 <div className={styles.statValue}>{loading ? '—' : stat.value}</div>
                 <div className={styles.statLabel}>{stat.label}</div>

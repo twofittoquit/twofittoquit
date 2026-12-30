@@ -1,6 +1,7 @@
 import data from "../data/data"
 import { Link } from "react-router-dom"
 import useSettings from "../hooks/useSettings"
+import GlassIcon from "../components/GlassIcon"
 
 export default function Footer() {
   const cfg = useSettings()
@@ -58,10 +59,7 @@ export default function Footer() {
             <p style={{ fontSize:14, color:"rgba(26,26,26,0.5)", lineHeight:1.7, maxWidth:280 }}>Started at 50. Running marathons. Teaching beginners. It's never too late to start.</p>
             <div style={{ display:"flex", gap:14, marginTop:24 }}>
               {socials.map(s => (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" title={s.label}
-                  style={{ width:40, height:40, borderRadius:12, background:"rgba(220,100,40,0.08)", border:"1px solid rgba(220,100,40,0.15)", display:"flex", alignItems:"center", justifyContent:"center", color:"#DC6428", transition:"all 0.2s", textDecoration:"none" }}
-                  onMouseEnter={e=>{ e.currentTarget.style.background="#DC6428"; e.currentTarget.style.color="#fff" }}
-                  onMouseLeave={e=>{ e.currentTarget.style.background="rgba(220,100,40,0.08)"; e.currentTarget.style.color="#DC6428" }}>
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" title={s.label} aria-label={s.label} className="glass-icon" style={{ "--gi-size":"44px", borderRadius:14 }}>
                   {s.icon}
                 </a>
               ))}
