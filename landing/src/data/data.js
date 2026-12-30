@@ -1,7 +1,7 @@
 const data = {
   cta: "Enroll Now",
   ctaNote: "Secure payment · Instant access after payment",
-  brand: { name: "Two Fit to Quit", instagram: "https://instagram.com/twofit.to.quit", youtube: "#", whatsapp: "https://wa.me/91XXXXXXXXXX", email: "hello@twofit.in" },
+  brand: { name: "Two Fit to Quit", instagram: "https://instagram.com/twofit.to.quit", youtube: "#", whatsapp: "https://wa.me/91XXXXXXXXXX", email: "hello@twofittoquit.in" },
   nav: {
     links: [{ label: "About", href: "#about" }, { label: "Course", href: "#course" }, { label: "Pricing", href: "#pricing" }, { label: "FAQ", href: "#faq" }],
     cta: "Enroll Now",

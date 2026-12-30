@@ -47,7 +47,7 @@ export const supportData = {
       title: 'Email Support',
       desc: 'Send us an email and we will get back to you.',
       cta: 'Send Email',
-      href: 'mailto:hello@twofittoquit.com',
+      href: 'mailto:hello@twofittoquit.in',
     },
   ],
   faq: [

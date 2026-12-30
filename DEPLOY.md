@@ -2,6 +2,44 @@
 
 Order matters: backend first, then the three frontends, then go back and fix the URLs.
 
+## Production values for twofittoquit.in
+
+| App | Address |
+|---|---|
+| Landing | `https://twofittoquit.in` (and `www`) |
+| Dashboard | `https://learn.twofittoquit.in` |
+| Admin | `https://admin.twofittoquit.in` |
+| Backend | `https://api.twofittoquit.in` |
+
+Backend (Render):
+```
+NODE_ENV=production
+CLIENT_URL=https://twofittoquit.in
+DASHBOARD_URL=https://learn.twofittoquit.in
+ADMIN_URL=https://admin.twofittoquit.in
+EMAIL_FROM=Two Fit to Quit <noreply@twofittoquit.in>
+```
+
+Landing (Vercel):
+```
+VITE_BACKEND_URL=https://api.twofittoquit.in
+VITE_DASHBOARD_URL=https://learn.twofittoquit.in
+VITE_SITE_URL=https://twofittoquit.in
+```
+
+Dashboard (Vercel):
+```
+VITE_BACKEND_URL=https://api.twofittoquit.in
+VITE_LANDING_URL=https://twofittoquit.in
+```
+
+Admin (Vercel):
+```
+VITE_BACKEND_URL=https://api.twofittoquit.in
+```
+
+Razorpay webhook URL: `https://api.twofittoquit.in/api/payment/webhook`
+
 ## 1. Firebase (one time)
 1. Authentication -> Sign-in method -> enable Email/Password. Turn OFF any public sign-up.
 2. Firestore -> Rules -> paste the contents of `firestore.rules` (deny-all, backend uses Admin SDK) and Publish.
@@ -38,7 +76,7 @@ After the three URLs exist, put them in Render env (`CLIENT_URL`, `DASHBOARD_URL
 3. Settings -> Webhooks -> add `https://<backend>/api/payment/webhook`, event `payment.captured`, set a secret and use the same value for `RAZORPAY_WEBHOOK_SECRET`.
 
 ## 5. Resend
-Add and verify your domain (DNS records), create an API key, set `EMAIL_FROM` like `Two Fit to Quit <hello@yourdomain.com>`. Without a verified domain, mails only reach your own address.
+Add and verify your domain (DNS records), create an API key, set `EMAIL_FROM` like `Two Fit to Quit <noreply@yourdomain.com>`. Without a verified domain, mails only reach your own address.
 
 ## 6. Bunny Stream
 Create a Stream library, copy Library ID and the library API key. In the library settings add your dashboard domain to Allowed Referrers so videos only play there.
