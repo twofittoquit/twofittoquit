@@ -9,6 +9,7 @@ import videoRoutes from './routes/video.js'
 import uploadRoutes from './routes/upload.js'
 import statsRoutes from './routes/stats.js'
 import settingsRoutes from './routes/settings.js'
+import trackRoutes from './routes/track.js'
 import leadsRoutes from './routes/leads.js'
 import { rateLimit } from './middleware/rateLimit.js'
 import coursesRoutes from './routes/courses.js'
@@ -57,6 +58,7 @@ app.use('/api/video', videoRoutes)
 app.use('/api/upload', uploadRoutes)
 app.use('/api/stats', statsRoutes)
 app.use('/api/settings', settingsRoutes)
+app.use('/api/track', trackRoutes)
 app.use('/api/leads', leadsRoutes)
 app.use('/api/courses', coursesRoutes)
 app.use('/api/students', studentsRoutes)

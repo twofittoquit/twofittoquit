@@ -1,65 +1,32 @@
 import express from 'express'
 import { db } from '../config/firebase.js'
 import { adminMiddleware } from '../middleware/adminMiddleware.js'
+import { buildAnalytics } from '../utils/analytics.js'
 
 const router = express.Router()
 
-router.get('/usage', adminMiddleware, async (req, res) => {
+router.get('/analytics', adminMiddleware, async (req, res) => {
   try {
-    const libraryId = process.env.BUNNY_LIBRARY_ID
-    const apiKey = process.env.BUNNY_STREAM_API_KEY
-
-    let bunnyStats = null
-    try {
-      const response = await fetch(
-        `https://video.bunnycdn.com/library/${libraryId}`,
-        { headers: { AccessKey: apiKey } }
-      )
-      const data = await response.json()
-      bunnyStats = {
-        libraryId: data.Id,
-        videoCount: data.VideoCount || 0,
-        storageUsage: ((data.StorageUsage || 0) / 1024 / 1024 / 1024).toFixed(3),
-        trafficUsage: ((data.TrafficUsage || 0) / 1024 / 1024 / 1024).toFixed(3),
-      }
-    } catch (bunnyErr) {
-      console.error('Bunny stats error:', bunnyErr.message)
-      bunnyStats = { error: 'Could not fetch Bunny stats' }
-    }
-
-    const usersSnap = await db.collection('users').get()
-    const users = usersSnap.docs.map(d => d.data())
-    const activeUsers = users.filter(u => u.hasAccess !== false).length
-    const expiredUsers = users.filter(u => {
-      if (!u.accessExpiresAt) return false
-      return new Date(u.accessExpiresAt) < new Date()
-    }).length
-    const totalRevenue = users.reduce((sum, u) => sum + (u.paymentAmount || 0), 0)
-
-    const coursesSnap = await db.collection('courses').get()
-    const publishedCourses = coursesSnap.docs.filter(d => d.data().published).length
-
-    res.json({
-      success: true,
-      bunny: bunnyStats,
-      firebase: {
-        totalStudents: users.length,
-        activeStudents: activeUsers,
-        expiredStudents: expiredUsers,
-        totalRevenue,
-        publishedCourses,
-      },
-      resend: {
-        note: 'Check resend.com/dashboard',
-        limit: 3000,
-      },
-      render: {
-        note: 'Check render.com/dashboard',
-      },
+    const range = ['today', '7', '30', 'all'].includes(req.query.range) ? req.query.range : '30'
+    const [users, leads, payments, visits, course] = await Promise.all([
+      db.collection('users').get(),
+      db.collection('leads').get(),
+      db.collection('payments').get(),
+      db.collection('visits').get(),
+      db.collection('courses').where('published', '==', true).limit(1).get(),
+    ])
+    const result = buildAnalytics({
+      users: users.docs.map(d => d.data()),
+      leads: leads.docs.map(d => d.data()),
+      payments: payments.docs.map(d => ({ id: d.id, ...d.data() })),
+      visits: visits.docs.map(d => ({ id: d.id, ...d.data() })),
+      course: course.empty ? null : course.docs[0].data(),
+      range,
     })
+    res.json({ success: true, ...result })
   } catch (err) {
-    console.error('Stats error:', err)
-    res.status(500).json({ error: err.message })
+    console.error('Analytics error:', err)
+    res.status(500).json({ error: 'Failed to build analytics' })
   }
 })
 

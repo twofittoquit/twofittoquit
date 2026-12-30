@@ -63,4 +63,22 @@ export function getAttribution() {
   return { source: "direct", medium: "none", campaign: "", referrer: "", landingPath: "/" }
 }
 
+export function trackVisit() {
+  try {
+    if (import.meta.env.DEV || navigator.webdriver) return
+    if (sessionStorage.getItem("tfq_v")) return
+    const base = import.meta.env.VITE_BACKEND_URL
+    if (!base) return
+    sessionStorage.setItem("tfq_v", "1")
+    const a = getAttribution()
+    fetch(`${base.replace(/\/+$/, "")}/api/track/visit`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ source: a.source, medium: a.medium }),
+      keepalive: true,
+    }).catch(() => {})
+  } catch {}
+}
+
 captureAttribution()
+trackVisit()

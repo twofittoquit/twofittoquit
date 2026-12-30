@@ -1,0 +1,56 @@
+.chartWrap { position: relative; width: 100%; }
+.svg { display: block; touch-action: pan-y; }
+.grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 4; }
+.axis { fill: var(--text-muted); font-size: 11px; font-family: var(--font-body); }
+.cursor { stroke: var(--border-hover); stroke-width: 1; stroke-dasharray: 3 3; }
+.dot { opacity: 0.9; }
+.tip {
+  position: absolute; width: 140px; padding: 8px 12px; pointer-events: none;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column; gap: 2px; z-index: 2;
+}
+.tipLabel { font-size: 11px; color: var(--text-muted); }
+.tipValue { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+.tipExtra { font-size: 11px; color: var(--text-secondary); }
+.emptyOverlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: var(--text-muted); pointer-events: none;
+}
+
+.funnel { display: flex; flex-direction: column; gap: 18px; }
+.funnelHead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 7px; }
+.funnelLabel { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+.funnelValue { font-size: 18px; font-weight: 700; color: var(--text-primary); font-family: var(--font-display); }
+.funnelRate { font-style: normal; font-size: 11px; font-weight: 600; color: var(--accent); margin-left: 10px; font-family: var(--font-body); }
+.funnelTrack { height: 14px; background: var(--bg-primary); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+.funnelBar { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+
+.donutWrap { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.donut { position: relative; width: 176px; height: 176px; flex-shrink: 0; }
+.donutBase { stroke: var(--bg-primary); }
+.donutCenter { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.donutValue { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--text-primary); }
+.donutLabel { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.legend { list-style: none; display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 160px; }
+.legendRow { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.legendName { color: var(--text-secondary); flex: 1; text-transform: capitalize; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.legendVal { color: var(--text-primary); font-weight: 600; }
+.legendVal em { font-style: normal; font-weight: 500; color: var(--text-muted); margin-left: 8px; font-size: 12px; }
+
+.columns { display: flex; align-items: stretch; gap: 10px; }
+.col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.colValue { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+.colTrack { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.colBar { width: 70%; max-width: 54px; border-radius: 8px 8px 3px 3px; transition: height 0.6s ease; }
+.colLabel { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+
+.barList { display: flex; flex-direction: column; gap: 14px; }
+.barRow { display: flex; flex-direction: column; gap: 6px; }
+.barHead { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.barLabel { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barValue { font-weight: 700; color: var(--text-primary); }
+.barTrack { height: 8px; background: var(--bg-primary); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+.barFill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+.barNote { font-size: 11px; color: var(--text-muted); }
