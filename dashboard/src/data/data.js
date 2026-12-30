@@ -40,14 +40,14 @@ export const supportData = {
       title: 'WhatsApp Support',
       desc: 'Chat directly with Tara & Sushila on WhatsApp.',
       cta: 'Chat on WhatsApp',
-      href: `https://wa.me/${import.meta.env.VITE_WHATSAPP_NUMBER || '919999999999'}`,
+      href: '',
     },
     {
       icon: 'Mail',
       title: 'Email Support',
       desc: 'Send us an email and we will get back to you.',
       cta: 'Send Email',
-      href: 'mailto:hello@twofittoquit.in',
+      href: '',
     },
   ],
   faq: [

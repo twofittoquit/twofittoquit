@@ -56,8 +56,7 @@ Razorpay webhook URL: `https://api.twofittoquit.in/api/payment/webhook`
   - `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`
   - `RESEND_API_KEY`, `EMAIL_FROM` (a verified sender on your domain)
   - `BUNNY_LIBRARY_ID`, `BUNNY_STREAM_API_KEY`
-  - `WHATSAPP_GROUP_LINK` (optional)
-- Check `https://<backend>/health` returns OK.
+- Check `https://<backend>/api/health` returns OK.
 
 ## 3. Frontends on Vercel (3 separate projects)
 Each project: set Root Directory, framework Vite, build `npm run build`, output `dist`. Set env vars from the `.env.example` in each folder. Add a SPA rewrite so deep links work (`vercel.json` with `{"rewrites":[{"source":"/(.*)","destination":"/"}]}` in each folder).
@@ -65,7 +64,7 @@ Each project: set Root Directory, framework Vite, build `npm run build`, output 
 | Project | Root | Key variables |
 |---|---|---|
 | Landing | `landing` | `VITE_BACKEND_URL`, `VITE_RAZORPAY_KEY_ID`, `VITE_DASHBOARD_URL`, `VITE_SITE_URL` |
-| Dashboard | `dashboard` | `VITE_BACKEND_URL`, `VITE_LANDING_URL`, `VITE_WHATSAPP_NUMBER`, all `VITE_FIREBASE_*` |
+| Dashboard | `dashboard` | `VITE_BACKEND_URL`, `VITE_LANDING_URL`, all `VITE_FIREBASE_*` |
 | Admin | `admin` | `VITE_BACKEND_URL`, all `VITE_FIREBASE_*` |
 
 After the three URLs exist, put them in Render env (`CLIENT_URL`, `DASHBOARD_URL`, `ADMIN_URL`) and redeploy the backend. Vite variables are baked in at build time, so redeploy a frontend after changing its variables.
@@ -82,7 +81,7 @@ Add and verify your domain (DNS records), create an API key, set `EMAIL_FROM` li
 Create a Stream library, copy Library ID and the library API key. In the library settings add your dashboard domain to Allowed Referrers so videos only play there.
 
 ## 7. UptimeRobot
-Add an HTTP monitor on `https://<backend>/health` every 5 minutes, so the free Render instance does not sleep.
+Add an HTTP monitor on `https://<backend>/api/health` every 5 minutes, so the free Render instance does not sleep.
 
 ## 8. First run checklist
 1. Open the admin site, log in, go to Settings: course name, price, access days, WhatsApp, Instagram, YouTube, email, hero video link, refund days.

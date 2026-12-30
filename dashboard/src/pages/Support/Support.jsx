@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { MessageCircle, Mail, Phone, ChevronDown } from 'lucide-react'
-import { useEffect, useState as useS } from 'react'
+import useSettings, { whatsappLink } from '../../hooks/useSettings.js'
 import { supportData } from '../../data/data.js'
 import styles from './Support.module.css'
 
@@ -26,19 +26,13 @@ function FaqItem({ faq }) {
 }
 
 export default function Support() {
-  const [cfg, setCfg] = useS({})
-  useEffect(() => {
-    fetch(`${import.meta.env.VITE_BACKEND_URL}/api/settings`)
-      .then(r => r.json())
-      .then(d => { if (d.success) setCfg(d.settings) })
-      .catch(() => {})
-  }, [])
-  const wa = (cfg.whatsappNumber || '').replace(/\D/g, '')
+  const cfg = useSettings()
   const hrefFor = (opt) => {
-    if (opt.icon === 'MessageCircle') return wa ? `https://wa.me/${wa}` : (cfg.whatsappGroupLink || opt.href)
-    if (opt.icon === 'Mail') return `mailto:${cfg.email || opt.href.replace('mailto:', '')}`
+    if (opt.icon === 'MessageCircle') return whatsappLink(cfg)
+    if (opt.icon === 'Mail') return cfg.email ? `mailto:${cfg.email}` : ''
     return opt.href
   }
+  const options = supportData.options.filter(opt => hrefFor(opt))
   return (
     <div className={styles.page}>
       <div className={styles.header}>
@@ -48,7 +42,7 @@ export default function Support() {
 
       {/* Contact options */}
       <div className={styles.optionsGrid}>
-        {supportData.options.map((opt, i) => {
+        {options.map((opt, i) => {
           const Icon = iconMap[opt.icon]
           return (
             <div key={i} className={styles.optionCard}>

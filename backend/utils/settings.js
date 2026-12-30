@@ -4,11 +4,11 @@ export const SETTINGS_DOC = 'config/settings'
 
 export const defaultSettings = () => ({
   courseName: 'Running Course for Beginners',
-  coursePrice: parseInt(process.env.PRICE_COURSE) || 2999,
+  coursePrice: 2999,
   courseOriginalPrice: 5999,
-  whatsappGroupLink: process.env.WHATSAPP_GROUP_LINK || '',
+  whatsappGroupLink: '',
   whatsappNumber: '',
-  accessDays: parseInt(process.env.ACCESS_DAYS) || 30,
+  accessDays: 30,
   instagramUrl: '',
   youtubeUrl: '',
   email: '',

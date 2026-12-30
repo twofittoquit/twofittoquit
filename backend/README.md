@@ -10,7 +10,7 @@ npm run dev
 npm start
 ```
 
-Copy `.env.example` to `.env`. Health check: `GET /health`.
+Copy `.env.example` to `.env`. Health check: `GET /api/health`.
 
 ## Environment
 
@@ -23,13 +23,11 @@ Copy `.env.example` to `.env`. Health check: `GET /health`.
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Payments |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Welcome and reset emails |
 | `BUNNY_LIBRARY_ID`, `BUNNY_STREAM_API_KEY` | Video upload signing and playback |
-| `PRICE_COURSE`, `ACCESS_DAYS` | Fallback defaults only. Real values live in admin Settings |
-| `WHATSAPP_GROUP_LINK` | Optional fallback for the community link |
 
 ## API
 
 Public
-- `GET /health`
+- `GET /api/health`
 - `GET /api/settings`
 - `POST /api/payment/save-lead`, `POST /api/payment/create-order`, `POST /api/payment/verify`
 - `POST /api/payment/webhook` (Razorpay, signature checked)
@@ -55,7 +53,7 @@ Admin (token and `admins` document)
 - `utils/enroll.js` fulfilment after payment (idempotent through a `payments/<id>` lock document)
 - `utils/validate.js` name, phone and email validation (typo map, disposable list, MX lookup)
 - `utils/attribution.js` cleans lead source fields
-- `utils/settings.js` Firestore `config/settings` with defaults
+- `utils/settings.js` Firestore `config/settings` (price, access days, WhatsApp link, etc.), managed from admin Settings
 - `utils/sendEmail.js` Resend templates
 - `reset-users.js` maintenance script that resets progress for all students. Run only on purpose.
 

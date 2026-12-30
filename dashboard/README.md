@@ -16,7 +16,6 @@ npm run build
 |---|---|
 | `VITE_BACKEND_URL` | API base URL |
 | `VITE_LANDING_URL` | "Buy again" link when access has ended |
-| `VITE_WHATSAPP_NUMBER` | Fallback support number (admin Settings number is used first) |
 | `VITE_FIREBASE_*` | Firebase web config (Auth only) |
 
 ## Pages
@@ -24,7 +23,7 @@ npm run build
 - `/login` split layout with photos, 5 failed attempts lock the form for 60 seconds
 - `/` home with progress
 - `/courses` and `/courses/:courseId` course list and player
-- `/support` WhatsApp and email from admin Settings, plus FAQ
+- `/support` WhatsApp number and email from admin Settings (card is hidden if not set), plus FAQ
 - `/profile` details and password change
 
 ## How it works

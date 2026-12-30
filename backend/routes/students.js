@@ -69,6 +69,8 @@ router.post('/:id/reset-password', async (req, res) => {
         email: student.email,
         password,
         loginUrl: process.env.DASHBOARD_URL || 'http://localhost:5174',
+        accessUntil: student.accessExpiresAt,
+        kind: 'reset',
       })
     } catch (mailErr) {
       console.error('Reset email error:', mailErr.message)

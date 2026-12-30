@@ -100,6 +100,7 @@ async function runFulfillment({ name, email, phone, paymentId, amount }) {
       email,
       password: tempPassword,
       loginUrl: process.env.DASHBOARD_URL || 'http://localhost:5174',
+      accessUntil: accessExpiresAt.toISOString(),
     })
   } catch (emailErr) {
     console.error('Email error:', emailErr.message)

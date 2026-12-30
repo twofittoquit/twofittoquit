@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Eye, EyeOff, Lock, Mail, Award } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext.jsx'
+import useSettings, { whatsappLink } from '../../hooks/useSettings.js'
 import styles from './Login.module.css'
 
 export default function Login() {
@@ -11,6 +12,8 @@ export default function Login() {
   const [loading, setLoading] = useState(false)
   const { login, sessionError } = useAuth()
   const navigate = useNavigate()
+  const cfg = useSettings()
+  const helpHref = whatsappLink(cfg)
 
   const [attempts, setAttempts] = useState(0)
   const [lockedUntil, setLockedUntil] = useState(0)
@@ -167,12 +170,14 @@ export default function Login() {
           </button>
         </form>
 
-        <p className={styles.helpText}>
-          Having trouble? Contact us on{' '}
-          <a href={`https://wa.me/${import.meta.env.VITE_WHATSAPP_NUMBER || '919999999999'}`} className={styles.link} target="_blank" rel="noopener noreferrer">
-            WhatsApp
-          </a>
-        </p>
+        {helpHref && (
+          <p className={styles.helpText}>
+            Having trouble? Contact us on{' '}
+            <a href={helpHref} className={styles.link} target="_blank" rel="noopener noreferrer">
+              WhatsApp
+            </a>
+          </p>
+        )}
       </div>
       </section>
     </main>

@@ -106,6 +106,7 @@ router.post('/add-student', adminMiddleware, async (req, res) => {
         email,
         password: tempPassword,
         loginUrl: process.env.DASHBOARD_URL || 'http://localhost:5174',
+        accessUntil: accessExpiresAt.toISOString(),
       })
     } catch (mailErr) {
       console.error('Welcome email error:', mailErr.message)
